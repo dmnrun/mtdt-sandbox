@@ -85,14 +85,10 @@ html:not([data-mode=reduce]) .production:hover img{transform:scale(1.025)}
 .venue{margin-block:36px 0;padding:clamp(22px,4vw,62px);background:#351b3b;color:#fff4dc}.venueTitle,.venueBody{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(20px,4vw,64px)}.venueTitle{align-items:center;border-bottom:1px solid #876c86;padding-bottom:22px}.venueTitle img{width:135px}.venueTitle h2{font-size:clamp(36px,5vw,72px);line-height:1;margin:0}.venueBody{margin-top:24px}.venue address{font-style:normal}.contactLabel{margin:12px 0 4px;color:#dac3d8;font-weight:700}.addressLine,.venue .phone{font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:700;margin:0}.venue a{color:inherit;text-underline-offset:.18em}.socials{display:flex;gap:1em;flex-wrap:wrap}.venueNote{max-width:36ch;color:#e5d7e5}.mapBox iframe{display:block;width:100%;height:clamp(245px,27vw,400px);background:#ede8e4;border:0}.mapBox>a{display:inline-block;margin-top:12px}
 @media(max-width:680px){.stage{display:flex;flex-direction:column}.stage .still{min-height:0;height:clamp(190px,52vw,320px);width:100%}.stage .stagecopy{padding:20px}.stage .stagecopy h1{font-size:32px}.profile{display:flex;flex-direction:column;gap:20px}.profile figure{width:min(72vw,330px)}.profile h1{font-size:36px}.venueTitle{display:flex;justify-content:space-between}.venueTitle img{width:90px}.venueBody{grid-template-columns:1fr}.venueTitle h2{font-size:32px}}
 </style><style>
-#main.frame:has(> #homeView:not([hidden])) {width:100%;max-width:none;padding-inline:0}
-#homeView {--home-padding:34px}
-#homeView > :not(.billboard) {width:min(1160px,calc(100% - var(--home-padding)*2));margin-inline:auto}
 .billboard {
   --sheet:#fff3cf;--sheet-ink:#432347;--sheet-accent:#662181;
-  background:var(--sheet);color:var(--sheet-ink);margin:0;isolation:isolate;
+  background:var(--sheet);color:var(--sheet-ink);margin:0;position:relative;isolation:isolate;
 }
-.billboard__frame {max-width:1920px;margin-inline:auto}
 .billboard .posterLink {
   display:block;position:relative;width:100%;aspect-ratio:8/3;touch-action:pan-y;
   text-decoration:none;overflow:hidden;user-select:none;background:var(--sheet);
@@ -102,7 +98,8 @@ html:not([data-mode=reduce]) .production:hover img{transform:scale(1.025)}
 .billboard .posterLink:focus-visible {outline:4px solid var(--sheet-accent);outline-offset:-6px}
 .billboard__controls {
   display:flex;align-items:center;justify-content:flex-end;gap:8px;
-  padding:0 clamp(16px,2.85vw,55px) clamp(10px,1vw,18px);
+  /* Match the illustration's right margin of 54 px on the 1920 px landscape artwork. */
+  padding:0 2.8125% clamp(10px,1%,18px);
 }
 .billboard__controls button {
   display:inline-grid;place-items:center;min-height:44px;padding:0;box-shadow:none;
@@ -116,7 +113,7 @@ html:not([data-mode=reduce]) .production:hover img{transform:scale(1.025)}
 .billboard__pause[data-paused="true"] .resume {display:inline}
 .billboard__controls .billboard__pause:disabled {display:none}
 .billboard__pips {display:flex;align-items:center}
-.billboard__pip {width:clamp(24px,2vw,34px);height:44px}
+.billboard__pip {width:32px;height:44px}
 .billboard__pip::before {
   content:"";width:calc(100% - 6px);height:3px;background:var(--sheet-ink);opacity:.48;
 }
@@ -132,13 +129,10 @@ html:not([data-mode=reduce]) .billboard :is(a,button):is(:hover,:active) {transl
   .billboard__pip:hover::before {opacity:1}
 }
 @media (max-width:760px),(max-width:1024px) and (orientation:portrait) {
-  #homeView {--home-padding:20px}
-  .billboard__frame {max-width:650px}
   .billboard .posterLink {aspect-ratio:4/5}
   .billboard__controls {justify-content:center;gap:6px;padding:6px 12px 12px}
   .billboard__controls .billboard__pip {width:clamp(24px,6.6vw,36px)}
 }
-@media (max-width:374px) {#homeView{--home-padding:16px}}
 
 /* People of the theatre: original 2:3 portraits and complete, approved biographies. */
 #moreView:has(.castProfile) {max-width:1096px;margin-inline:auto;padding-top:clamp(15px,2.1vw,31px)}
