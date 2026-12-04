@@ -1388,7 +1388,7 @@ function decorateHeadings(){
   const targets=new Map();
   function add(selector,key){document.querySelectorAll(selector).forEach(el=>targets.set(el,key))}
   add('#scheduleTeaser h2,#playbillView h1','afisha');add('#homeView>.sectionHead h2,#playsView .pageIntro h1','plays');
-  add('.homeExtras h2,.aboutPage h1','about');add('.faq>h2','faq');add('.venueTitle h2,#contactsView h1','contacts');
+  add('.homeExtras h2','about');add('.faq>h2','faq');add('.venueTitle h2,#contactsView h1','contacts');
   add('.homeNews h2','news');add('.nearest h2','shows');add('.showReviews h2','reviews');add('.copybody>h2','plays');
   const route=location.hash.slice(1);
   if(['people','docs','news','reviews'].includes(route))add('#moreView>h1',route);
