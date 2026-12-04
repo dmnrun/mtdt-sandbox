@@ -807,7 +807,7 @@ html[data-night=on]{--wash:#302534}
 #scheduleTeaser{padding-block:clamp(24px,3.8vw,48px);border:0;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) auto}
 .scheduleIntro{display:flex;align-items:center;gap:12px}
 .ticketArt{width:clamp(52px,6.4vw,86px);height:auto;max-height:76px;object-fit:contain}
-#homeView>.sectionHead,#homeView>.faq,#homeView>.homeNews,#homeView>.homeExtras,#homeView>.venue{margin-block-start:var(--section-space)}
+#homeView>.sectionHead,#homeView>.faq,#homeView>.homeNews,#homeView>.homeExtras,#homeView>.venue{margin-block-start:calc(var(--section-space) * 1.1)}
 #homeView>.sectionHead,.homeNews .sectionHead{margin-bottom:var(--title-gap)}
 #homeView>.faq{max-width:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start;gap:var(--title-gap) clamp(28px,5vw,76px);margin-inline:0}
 .faq>h2{margin:0}.faq #questions{min-width:0}
@@ -1501,7 +1501,7 @@ function installReview(){
   const group=document.createElement('div');group.className='scheduleIntro';afishaTitle.replaceWith(group);group.append(afishaTitle);
 
   extraHome.insertAdjacentHTML('beforeend','<img class="houseSmall" src="'+archive.house+'" width="1920" height="819" alt="">');
-  document.getElementById('faq').insertAdjacentHTML('beforebegin','<section class="homeNews"><div class="sectionHead"><h2>Новости</h2><a class="textlink" href="#news">Все новости →</a></div><div class="newsGrid">'+archive.news.slice(0,6).map(newsTile).join('')+'</div></section>');
+  document.getElementById('faq').insertAdjacentHTML('beforebegin','<section class="homeNews"><div class="sectionHead"><h2>Новости</h2><a class="textlink" href="#news">Все новости →</a></div><div class="newsGrid">'+archive.news.slice(0,3).map(newsTile).join('')+'</div></section>');
   initMediaGalleries();setUpLetters();
   for(const link of document.querySelectorAll('.top .links a')){
     const key=link.hash.slice(1);
