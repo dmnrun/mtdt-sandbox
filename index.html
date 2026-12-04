@@ -274,11 +274,12 @@ html[data-mode=reduce] .castRoster .castTile:hover img {transform:none}
   </div>
   <section id="playbillView" data-view="afisha" hidden>
   <div class="pageIntro"><a class="back" href="#home">‹ Главная</a><h1>Афиша</h1></div>
+  <p class="facts">Предварительное расписание · Время оренбургское</p>
   <nav class="billMonths" aria-label="Месяц показов"></nav>
   <div class="billResults" aria-live="polite"></div>
   <section class="billRepertoire"><h2>В репертуаре</h2><div class="billChoices"></div></section>
 </section>
-<script type="application/json" id="performanceDates">[]</script><div id="playsView" data-view="plays" hidden><div class="pageIntro"><a class="back" href="#home"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg> Главная</a><h1>Спектакли</h1></div>
+<script type="application/json" id="performanceDates">[{"start":"2027-02-02T19:00","show":0},{"start":"2027-02-04T19:00","show":1},{"start":"2027-02-06T18:00","show":2},{"start":"2027-02-09T19:00","show":3},{"start":"2027-02-11T19:00","show":4},{"start":"2027-02-13T18:00","show":5},{"start":"2027-02-16T19:00","show":1},{"start":"2027-02-18T19:00","show":2},{"start":"2027-02-20T18:00","show":3},{"start":"2027-02-23T19:00","show":4},{"start":"2027-02-25T19:00","show":5},{"start":"2027-02-27T18:00","show":0},{"start":"2027-03-02T19:00","show":2},{"start":"2027-03-04T19:00","show":3},{"start":"2027-03-06T18:00","show":4},{"start":"2027-03-09T19:00","show":5},{"start":"2027-03-11T19:00","show":0},{"start":"2027-03-13T18:00","show":1},{"start":"2027-03-16T19:00","show":3},{"start":"2027-03-18T19:00","show":4},{"start":"2027-03-20T18:00","show":5},{"start":"2027-03-23T19:00","show":0},{"start":"2027-03-25T19:00","show":1},{"start":"2027-03-27T18:00","show":2},{"start":"2027-03-30T19:00","show":4},{"start":"2027-04-01T19:00","show":5},{"start":"2027-04-03T18:00","show":0},{"start":"2027-04-06T19:00","show":1},{"start":"2027-04-08T19:00","show":2},{"start":"2027-04-10T18:00","show":3},{"start":"2027-04-13T19:00","show":5},{"start":"2027-04-15T19:00","show":0},{"start":"2027-04-17T18:00","show":1},{"start":"2027-04-20T19:00","show":2},{"start":"2027-04-22T19:00","show":3},{"start":"2027-04-24T18:00","show":4},{"start":"2027-04-27T19:00","show":0},{"start":"2027-04-29T19:00","show":1},{"start":"2027-04-30T19:00","show":2}]</script><div id="playsView" data-view="plays" hidden><div class="pageIntro"><a class="back" href="#home"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg> Главная</a><h1>Спектакли</h1></div>
     <div class="filterhead"><div class="filterset" id="filterset"></div><span class="found" id="found" aria-live="polite"></span></div><div class="extra" id="extra" hidden></div><div class="productions" id="productions"></div>
   </div>
   <div id="showView" data-view="show" hidden><a class="back" href="#plays"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg> Все спектакли</a><div class="showgrid"><div class="showpic"><img id="showPoster" alt=""></div><div class="showbody"><h1 id="showTitle"></h1><p class="facts" id="showFacts"></p><p class="syn" id="syn"></p><div class="nearest"><h2>Ближайшие показы</h2><p>Новые даты пока не объявлены.</p><a class="textlink" href="#afisha">К афише <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div></div></div><div class="copybody"><h2>О спектакле</h2><div id="showText" class="editorial"></div><div id="showMore"></div><a class="textlink" id="officialShow">Полная карточка на сайте <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div></div>
@@ -1445,9 +1446,7 @@ function renderPlaybill() {
   const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Yekaterinburg',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T');
   const dates=JSON.parse(document.getElementById('performanceDates').textContent)
     .filter(e=>e.start>=now&&shows[e.show]).sort((a,b)=>a.start.localeCompare(b.start));
-  const first=now.slice(0,7),monthDate=new Date(first+'-01T12:00:00Z');
-  monthDate.setUTCMonth(monthDate.getUTCMonth()+1);
-  const months=[...new Set([first,monthDate.toISOString().slice(0,7),...dates.map(e=>e.start.slice(0,7))])].sort();
+  const months=[...new Set(dates.map(e=>e.start.slice(0,7)))];
   function monthName(key){return new Date(key+'-01T12:00:00Z').toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,'')}
   function select(key){
     for(const button of nav.children)button.setAttribute('aria-pressed',String(button.dataset.month===key));
@@ -1472,6 +1471,19 @@ function renderPlaybill() {
     const button=document.createElement('button');button.type='button';button.dataset.month=key;
     button.textContent=key?monthName(key):'Все показы';button.onclick=()=>select(key);nav.append(button);
   }
+  const formatDate=start=>new Date(start+'+05:00').toLocaleString('ru-RU',{timeZone:'Asia/Yekaterinburg',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const next=dates[0];
+  if(next){
+    document.querySelector('#scheduleTeaser strong').textContent=shows[next.show].title;
+    document.querySelector('#scheduleTeaser p span').textContent='Предварительно · '+formatDate(next.start);
+  }
+  function updateNearest(){
+    const match=location.hash.match(/^#show-(\d+)$/);
+    if(!match)return;
+    const upcoming=dates.filter(e=>e.show===Number(match[1])).slice(0,3);
+    document.querySelector('.nearest p').textContent=upcoming.length?'Предварительно · '+upcoming.map(e=>formatDate(e.start)).join(' / '):'Новые даты пока не объявлены.';
+  }
+  window.addEventListener('hashchange',updateNearest);updateNearest();
   select('');
   const choices=view.querySelector('.billChoices');
   shows.forEach((s,i)=>choices.append(makeCard(s,i,false)));
