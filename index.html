@@ -732,7 +732,7 @@ function showInformation() {
   const info=archive.showDetails[slug], host=document.querySelector('#showMore');
   if(!info)return;
   const about = [...info.about];
-  if (['4','5'].includes(key[1])) about.push('Фотограф Валерия Жданов. Спасибо за креативную фотосессию!');
+  if (['4','5'].includes(key[1])) about.push('За креативную фотосессию при подготовке афиши говорим спасибо Валерии Ждановой!');
   document.querySelector('#showText').innerHTML=about.map(p=>'<p>'+esc(p)+'</p>').join('');
   const facts=Object.entries(info.facts).filter(([k])=>!['Продолжительность','Возрастная маркировка'].includes(k));
   const factsHTML=facts.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('');
