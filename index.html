@@ -1761,6 +1761,19 @@ html[data-night=on] #homeSnow{color:#fffaff}
  80%{transform:translate(var(--sway),81vh)}
  100%{transform:translate(6px,calc(100vh + 20px))}
 }
+#homeSnow.paper{color:#8e77ac}
+html[data-night=on] #homeSnow.paper{color:#f6e8d7}
+#homeSnow.paper i{background:none;box-shadow:none;top:-40px;animation-name:paperFall}
+#homeSnow.paper i::before{content:"";display:block;width:100%;height:100%;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-23%20-23%2046%2046%22%3E%3Cpath%20transform%3D%22rotate(0)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3Cpath%20transform%3D%22rotate(60)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3Cpath%20transform%3D%22rotate(120)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3Cpath%20transform%3D%22rotate(180)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3Cpath%20transform%3D%22rotate(240)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3Cpath%20transform%3D%22rotate(300)%22%20d%3D%22M-2.2%201L-2%20-10%20-7%20-14%20-5%20-17%20-2%20-15%20-2%20-21%202%20-22%202%20-15%205%20-18%208%20-15%202%20-10%202%201Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;animation:paperTurn calc(var(--fall)*1.6) linear var(--delay) infinite}
+#homeSnow.paper i:nth-child(even)::before{animation-direction:reverse}
+@keyframes paperTurn{to{transform:rotate(360deg)}}
+@keyframes paperFall{
+ 0%{transform:translate(0,0)}
+ 25%{transform:translate(var(--sway),calc(25vh + 20px))}
+ 55%{transform:translate(-5px,calc(55vh + 44px))}
+ 80%{transform:translate(var(--sway),calc(80vh + 64px))}
+ 100%{transform:translate(6px,calc(100vh + 80px))}
+}
 @media(prefers-reduced-motion:reduce),print{#homeSnow{display:none}}
 html[data-mode=reduce] #homeSnow{display:none}
 </style>
@@ -1769,16 +1782,18 @@ html[data-mode=reduce] #homeSnow{display:none}
  const home=document.getElementById('homeView');
  const snow=document.createElement('div');
  snow.id='homeSnow';
+ const paper=new URLSearchParams(location.search).get('snow')!=='1';
+ snow.classList.toggle('paper',paper);
  snow.setAttribute('aria-hidden','true');
  const scatter=()=>{
-   const count=Math.max(32,Math.min(135,Math.round(innerWidth/13)));
+   const count=paper?Math.max(14,Math.min(52,Math.round(innerWidth/41))):Math.max(32,Math.min(135,Math.round(innerWidth/13)));
    if(snow.childElementCount===count)return;
    const flakes=document.createDocumentFragment();
    for(let i=0;i<count;i++){
      const flake=document.createElement('i');
-     const depth=Math.random(),size=(1.4+depth*3.1).toFixed(1);
+     const depth=Math.random(),size=(paper?11+depth*(innerWidth<600?12:19):1.4+depth*3.1).toFixed(1);
      const duration=(innerHeight/(22+depth*40)).toFixed(2);
-     flake.style.cssText='left:'+100*Math.random()+'%;width:'+size+'px;height:'+size+'px;opacity:'+(0.22+depth*0.44)+';--sway:'+(Math.random()-.5)*95+'px;--fall:'+duration+'s;--delay:-'+Math.random()*duration+'s';
+     flake.style.cssText='left:'+(paper?100*(i+Math.random())/count:100*Math.random())+'%;width:'+size+'px;height:'+size+'px;opacity:'+(paper?0.27+depth*0.43:0.22+depth*0.44)+';--sway:'+(Math.random()-.5)*95+'px;--fall:'+duration+'s;--delay:-'+(paper?((i*.618034+0.12)%1):Math.random())*duration+'s';
      flakes.append(flake);
    }
    snow.replaceChildren(flakes);
