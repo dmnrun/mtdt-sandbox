@@ -1749,4 +1749,49 @@ function updatePageTitle(){
 }
 window.addEventListener('hashchange',updatePageTitle);
 updatePageTitle();
-</script></body></html>
+</script>
+<style>
+#homeSnow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;contain:strict;color:#9583be}
+html[data-night=on] #homeSnow{color:#fffaff}
+#homeSnow i{position:absolute;top:-10px;border-radius:50%;background:currentColor;box-shadow:0 0 3px currentColor;animation:homeFlurry var(--fall) linear var(--delay) infinite}
+@keyframes homeFlurry{
+ 0%{transform:translate(0,0)}
+ 25%{transform:translate(var(--sway),26vh)}
+ 55%{transform:translate(-5px,56vh)}
+ 80%{transform:translate(var(--sway),81vh)}
+ 100%{transform:translate(6px,calc(100vh + 20px))}
+}
+@media(prefers-reduced-motion:reduce),print{#homeSnow{display:none}}
+html[data-mode=reduce] #homeSnow{display:none}
+</style>
+<script>
+(()=>{
+ const home=document.getElementById('homeView');
+ const snow=document.createElement('div');
+ snow.id='homeSnow';
+ snow.setAttribute('aria-hidden','true');
+ const scatter=()=>{
+   const count=Math.max(32,Math.min(135,Math.round(innerWidth/13)));
+   if(snow.childElementCount===count)return;
+   const flakes=document.createDocumentFragment();
+   for(let i=0;i<count;i++){
+     const flake=document.createElement('i');
+     const depth=Math.random(),size=(1.4+depth*3.1).toFixed(1);
+     const duration=(innerHeight/(22+depth*40)).toFixed(2);
+     flake.style.cssText='left:'+100*Math.random()+'%;width:'+size+'px;height:'+size+'px;opacity:'+(0.22+depth*0.44)+';--sway:'+(Math.random()-.5)*95+'px;--fall:'+duration+'s;--delay:-'+Math.random()*duration+'s';
+     flakes.append(flake);
+   }
+   snow.replaceChildren(flakes);
+ };
+ const sync=()=>{
+   snow.hidden=home.hidden || document.hidden;
+   if(!snow.hidden)scatter();
+ };
+ document.body.append(snow);
+ new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('resize',sync);
+ sync();
+})();
+</script>
+</body></html>
