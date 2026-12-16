@@ -321,29 +321,38 @@ html[data-mode=reduce] .castRoster .castTile:hover img {transform:none}
 }
 </style> <style id="mtdt-theme-fix">
 html[data-night=on] .billboard{--banner-paper:var(--paper);--banner-ink:var(--purple)}
-#nightCopy{display:none}
-html[data-night=on] #toShow[data-night-play] #bannerImage{clip-path:inset(8.4% .12% 8.4% 45.85% round .7cqw)}
-html[data-night=on] #toShow[data-night-play] #liveDuration{display:none!important}
-html[data-night=on] #toShow[data-night-play] #nightCopy{
- position:absolute;inset:6.25% 55% 8.35% 0;display:flex;flex-direction:column;justify-content:space-between;
- border-left:.25cqw solid var(--purple);padding:2.6cqw 2cqw .22cqw 4.35cqw;
- font:500 1.73cqw/1.26 Mulish,sans-serif;color:var(--ink);text-align:left;
-}
+#nightCopy,.nyCap,#nightCopy .playDates[hidden]{display:none}
 #nightCopy .playBy{color:var(--purple);font-size:1.4cqw;font-weight:800}
-#nightCopy .playTitle{font:400 3.17cqw/1.22 Days,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
-#nightCopy .playDesc{color:var(--muted)}
+#nightCopy .playTitle{font:400 3.17cqw/1.16 Days,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+#nightCopy .playDesc{color:var(--muted);text-wrap:pretty}
 #nightCopy .playFoot{display:flex;align-items:center;gap:2.1cqw;color:var(--purple)}
 #nightCopy .playAge{font:400 2.85cqw/1 Days,sans-serif}
 #nightCopy .playMore{display:flex;align-items:center;gap:.8cqw;padding:1cqw 1.75cqw;border:1.5px solid currentColor;border-radius:.7cqw;font:800 1.54cqw/1.16 Mulish,sans-serif}
 #nightCopy .playMore svg{width:1.2em;height:1.2em}
 #toShow:is(:hover,:focus-visible) .playMore{background:var(--purple);color:var(--paper);border-color:var(--purple)}
+#main #toShow[data-night-play] #bannerImage{clip-path:inset(8.4% .12% 8.4% 45.85% round .7cqw)}
+#main #toShow[data-night-play] #liveDuration{display:none!important}
+#main #toShow[data-night-play] #nightCopy{
+ position:absolute;inset:6.25% 55% 8.35% 0;display:flex;flex-direction:column;justify-content:space-between;
+ border-left:.25cqw solid var(--purple);padding:1.55cqw 2cqw .22cqw 4.35cqw;
+ font:500 1.73cqw/1.26 Mulish,sans-serif;color:var(--ink);text-align:left;
+}
+#main #toShow[data-night-play] .nyCap{position:absolute;display:block;width:20.55%;height:auto;left:77.38%;top:.8cqw;transform-origin:38% 73%;transform:rotate(29deg);pointer-events:none;filter:drop-shadow(.06cqw .19cqw .1cqw #31091d45)}
+#nightCopy .playDates{font:850 1.73cqw/1.2 Mulish,sans-serif;letter-spacing:-.02em;color:var(--purple);display:flex;align-items:center;gap:.65cqw;white-space:nowrap}
+#nightCopy .playDates svg{width:.74em;height:.74em;flex:none;}
+html[data-night=on] #nightCopy .playDates{color:#ffe295}
+html:not([data-night=on]) #nightCopy :is(.playTitle,.playDesc){color:var(--purple)}
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait){
- html[data-night=on] #toShow[data-night-play] #bannerImage{clip-path:inset(.15% .15% 49.45% .15% round 2.1cqw)}
- html[data-night=on] #toShow[data-night-play] #nightCopy{
-  inset:53.7% 0 3.1%;border-left-width:.75cqw;padding:1.65cqw 4.6cqw 0 4cqw;font-size:3.72cqw;line-height:1.24;
- }
+ #main #toShow[data-night-play]{aspect-ratio:100/125}
+ #main #toShow[data-night-play] picture{height:125cqw}
+ #main #toShow[data-night-play] #bannerImage{clip-path:inset(.45% .4% 49.65% .4% round 2.1cqw)}
+ #main #toShow[data-night-play] #nightCopy{inset:66.5cqw 0 3cqw;border-left-width:.75cqw;padding:1.65cqw 3.2cqw 0 4cqw;font-size:3.87cqw;line-height:1.2;}
+ #main #toShow[data-night-play] .nyCap{width:39.6%;left:54.4%;top:-3.35cqw;}
+ #nightCopy .playDates{font-size:4.08cqw;gap:1.5cqw}
+ #nightCopy .playTitle{line-height:1.07}
+ #nightCopy .playDesc br{display:none}
  #nightCopy .playBy{font-size:3.4cqw}
- #nightCopy .playTitle{font-size:7.95cqw;line-height:1.06}
+ #nightCopy .playTitle{font-size:7.95cqw;line-height:1.07}
  #nightCopy .playFoot{flex-direction:row-reverse;justify-content:space-between}
  #nightCopy .playAge{font-size:6.1cqw}
  #nightCopy .playMore{font-size:3.65cqw;padding:1.35cqw 3cqw;border-radius:1.8cqw;gap:1.6cqw}
@@ -380,10 +389,14 @@ html[data-contrast=on] .venueTitle .venueBrand{filter:brightness(0) invert(1)!im
           <picture>
             <source id="mobileBanner" media="(max-width:760px), (max-width:1024px) and (orientation:portrait)" srcset="banner-night-mobile.webp?v=4d38c19b21" width="1080" height="1350">
             <img id="bannerImage" src="banner-night-desktop.webp?v=acd635dd55" alt="" width="1920" height="720" fetchpriority="high" draggable="false">
-          </picture><span id="nightCopy" aria-hidden="true">
+          </picture>
+          <img class="nyCap" alt="" draggable="false" src="banner-night-hat.webp">
+          <span id="nightCopy" aria-hidden="true">
               <span class="playBy"></span>
               <span class="playTitle"></span>
-              <span class="playDesc">Гоголевскую историю о Вакуле и Оксане рассказывают в несколько голосов. К рассказу присоединяется музыка.</span>
+              <span class="playDesc">Оксана в шутку попросила черевички, как у самой царицы. <br>И Вакула уже седлает чёрта.</span>
+              <span class="playDates"></span>
+              <template id="winterStar"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M8.8 0L10 6l5.2-3-3.1 5.1L18 9l-6 1.2 3.8 5-5.5-2.9L9 18l-1.6-5.8-5.3 2.7 3.5-5L0 8.9l5.9-1L3 2.8 8 6Z"/></svg></template>
               <span class="playFoot"><span class="playAge"></span><span class="playMore">О спектакле <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></span>
             </span><span id="liveDuration" aria-hidden="true">Николай Гоголь · 1 час 10 минут</span>
         </a>
@@ -484,6 +497,34 @@ const bannerImage = document.getElementById('bannerImage');
 const title = document.getElementById('slideTitle');
 const description = document.getElementById('slideIntro');
 const announcement = document.getElementById('which');
+function futurePerformances() {
+  const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Yekaterinburg',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T');
+  return JSON.parse(document.getElementById('performanceDates').textContent)
+    .filter(e=>!e.hidden&&e.start>=now&&shows[e.show]).sort((a,b)=>a.start.localeCompare(b.start));
+}
+// The winter run on the banner uses the same local times and visibility as the playbill.
+function winterDates() {
+  const starts=futurePerformances().filter(e=>e.show===0 && !e.tentative &&
+    e.start>='2026-12-24' && e.start<'2027-01-08').map(e=>e.start);
+  const ranges=[];
+  for(const start of starts){
+    const month=start.slice(0,7),day=Number(start.slice(8,10)),time=start.slice(11,16);
+    const prev=ranges[ranges.length-1];
+    if(prev && prev.month===month && prev.last+1===day && prev.time===time) prev.last=day;
+    else ranges.push({month,first:day,last:day,time});
+  }
+  if(!ranges.length) return [];
+  const visible=ranges.length<=2 && ranges.every(r=>r.time===ranges[0].time) ? ranges : ranges.slice(0,1);
+  const labels=visible.map(r=>(r.first===r.last?r.first:r.first+'–'+r.last)+(r.month==='2026-12'?' декабря':' января'));
+  return [...labels,visible[0].time];
+}
+const winterLabels=winterDates();
+const datesRow=performanceLink.querySelector('.playDates');
+datesRow.hidden=!winterLabels.length;
+winterLabels.forEach((text,i)=>{
+  if(i) datesRow.append(document.getElementById('winterStar').content.cloneNode(true));
+  datesRow.append(text);
+});
 function setSlide(index, manual = false) {
   current = (index + heroOrder.length) % heroOrder.length;
   const idx = heroOrder[current];
@@ -503,7 +544,8 @@ function setSlide(index, manual = false) {
     performanceLink.querySelector('.playTitle').textContent=show.title.replace(/ 2\.0$/,'\u00a02.0');
     performanceLink.querySelector('.playAge').textContent=show.age;
   }
-  description.textContent = [edition.by, show.age, show.time, show.short].filter(Boolean).join('. ');
+  const intro=idx===0?performanceLink.querySelector('.playDesc').textContent:show.short;
+  description.textContent=[edition.by,show.age,show.time,idx===0?winterLabels.join(', '):'',intro].filter(Boolean).join('. ');
   performanceLink.href = '#show-' + idx;
   performanceLink.setAttribute('aria-label', 'О спектакле «' + show.title + '»');
   if (manual) {
@@ -1612,9 +1654,7 @@ function setUpLetters(){
 function renderPlaybill() {
   const view=document.getElementById('playbillView');
   const nav=view.querySelector('.billMonths'),results=view.querySelector('.billResults');
-  const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Yekaterinburg',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T');
-  const dates=JSON.parse(document.getElementById('performanceDates').textContent)
-    .filter(e=>!e.hidden&&e.start>=now&&shows[e.show]).sort((a,b)=>a.start.localeCompare(b.start));
+  const dates=futurePerformances();
   const months=[...new Set(dates.map(e=>e.start.slice(0,7)))];
   function monthName(key){return new Date(key+'-01T12:00:00Z').toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,'')}
   const cardFilter=view.querySelector('.billCardFilter');
