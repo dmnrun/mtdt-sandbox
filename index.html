@@ -1774,12 +1774,12 @@ html[data-night=on] #homeSnow.paper{color:#f6e8d7}
  80%{transform:translate(var(--sway),calc(80vh + 64px))}
  100%{transform:translate(6px,calc(100vh + 80px))}
 }
-@media(prefers-reduced-motion:reduce),print{#homeSnow{display:none}}
+@media print, (prefers-reduced-motion:reduce) and (min-width:761px) and (pointer:fine){#homeSnow{display:none}}
 html[data-mode=reduce] #homeSnow{display:none}
 </style>
 <script>
 (()=>{
- const home=document.getElementById('homeView');
+
  const snow=document.createElement('div');
  snow.id='homeSnow';
  const paper=new URLSearchParams(location.search).get('snow')!=='1';
@@ -1799,11 +1799,11 @@ html[data-mode=reduce] #homeSnow{display:none}
    snow.replaceChildren(flakes);
  };
  const sync=()=>{
-   snow.hidden=home.hidden || document.hidden;
+   snow.hidden=document.hidden;
    if(!snow.hidden)scatter();
  };
  document.body.append(snow);
- new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['hidden']});
+
  document.addEventListener('visibilitychange',sync);
  window.addEventListener('resize',sync);
  sync();
