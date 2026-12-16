@@ -304,6 +304,18 @@ html[data-mode=reduce] .castRoster .castTile:hover img {transform:none}
   min-height:40px;
 }
 .production:is(:hover,:focus-visible) .productionLink {text-decoration:underline;text-underline-offset:4px}
+</style><style>
+#toShow{position:relative;container-type:inline-size}
+#liveDuration{position:absolute;display:flex;align-items:center;top:11%;height:10%;left:4.55%;width:40%;background:white;color:#67217e;font:800 1.4cqw/1.2 Mulish,sans-serif}
+@media (max-width:760px),(max-width:1024px) and (orientation:portrait){
+#liveDuration{top:53.4%;left:1.6%;padding-left:3%;height:8%;width:94%;font-size:3.34cqw}
+}
+</style><style id="mtdt-compact-head">
+@media(max-width:480px){
+#homeView>.sectionHead{flex-wrap:wrap;gap:6px 12px}
+#homeView>.sectionHead>h2,#homeView>.sectionHead>.textlink{flex:none}
+#homeView>.sectionHead h2{font-size:clamp(23px,6.6vw,28px)}
+}
 </style></head>
 <body>
 <a href="#main" class="jump">К содержанию</a>
@@ -327,7 +339,7 @@ html[data-mode=reduce] .castRoster .castTile:hover img {transform:none}
           <picture>
             <source id="mobileBanner" media="(max-width:760px), (max-width:1024px) and (orientation:portrait)" srcset="banner-night-mobile.webp?v=4d38c19b21" width="1080" height="1350">
             <img id="bannerImage" src="banner-night-desktop.webp?v=acd635dd55" alt="" width="1920" height="720" fetchpriority="high" draggable="false">
-          </picture>
+          </picture><span id="liveDuration" aria-hidden="true">Николай Гоголь · 1 час 10 минут</span>
         </a>
         <div class="billboard__controls" role="group" aria-label="Управление баннером">
       <button type="button" class="billboard__round" id="prev" aria-label="Предыдущий спектакль">
@@ -436,6 +448,9 @@ function setSlide(index, manual = false) {
     bannerImage.src = edition.desktop;
   }
   title.textContent = show.title;
+  const durationLabel=document.getElementById('liveDuration');
+  durationLabel.style.display=idx===0?'flex':'none';
+  durationLabel.textContent=[edition.by,show.time.split(',')[0]].filter(Boolean).join(' · ');
   description.textContent = [edition.by, show.age, show.time, show.short].filter(Boolean).join('. ');
   performanceLink.href = '#show-' + idx;
   performanceLink.setAttribute('aria-label', 'О спектакле «' + show.title + '»');
