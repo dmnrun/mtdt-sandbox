@@ -613,7 +613,7 @@ function makeFilters(){const keys=['Все','12+','14+','18+'];const rest=['М�
 function showList(){const l=$('#productions');l.replaceChildren();let n=0;shows.forEach((s,i)=>{if(category==='Все'||s.tags.includes(category)){l.append(makeCard(s,i));n++}});document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));$('#found').textContent=n+(n===1?' спектакль':n>=2&&n<=4?' спектакля':' спектаклей')+(category==='Все'?'':' · '+category)}
 makeFilters();showList();shows.forEach((s,i)=>$('#highlights').append(makeCard(s,i)));
 questions.forEach((q,i)=>{const row=document.createElement('div');row.className='qa';const b=document.createElement('button');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ans'+i);b.innerHTML=q[0]+'<span class="faqCaret" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.8 7.3 5.5 5.4q.7.7 1.4 0l5.5-5.4"/></svg></span>' ;const a=document.createElement('p');a.id='ans'+i;a.textContent=q[1];a.hidden=true;b.onclick=()=>{const expanded=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!expanded));a.hidden=expanded};row.append(b,a);$('#questions').append(row)});
-function fillShow(i){const s=shows[i];$('#showTitle').textContent=s.title;$('#showFacts').textContent=productionFacts(s);$('#syn').textContent=s.short;$('#showPoster').src=s.poster;$('#showText').textContent=s.long;$('#officialShow').href=s.url}
+function fillShow(i){const s=shows[i];$('#showTitle').textContent=s.title+(s.title==='Горе от ума. Коротко и ясно'?'.':'');$('#showFacts').textContent=productionFacts(s);$('#syn').textContent=s.short;$('#showPoster').src=s.poster;$('#showText').textContent=s.long;$('#officialShow').href=s.url}
 const dialog=$('#menu'), trigger=$('#openMenu');
 function openMenu() {
   clearTimeout(dismiss);
@@ -1700,6 +1700,9 @@ function renderPlaybill() {
     const match=location.hash.match(/^#show-(\d+)$/);
     if(!match)return;
     const upcoming=dates.filter(e=>e.show===Number(match[1])).slice(0,3);
+    const nextLink=document.querySelector('.nearest a.textlink');
+    nextLink.href=upcoming.length?'#afisha':'#plays';
+    nextLink.firstChild.nodeValue=upcoming.length?'К афише ':'А что в репертуаре? ';
     document.querySelector('.nearest p').textContent=upcoming.length?upcoming.map(e=>(e.tentative?'Предварительно · ':'')+formatDate(e.start)+(e.venue?' · '+e.venue:'')+(e.pushkinCard===true?' · По Пушкинской карте':'')).join(' / '):'Новые даты пока не объявлены.';
   }
   window.addEventListener('hashchange',updateNearest);updateNearest();
